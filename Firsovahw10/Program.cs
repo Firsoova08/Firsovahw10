@@ -2,6 +2,11 @@
 {
     internal class Program
     {
+        public interface IPrintable
+        {
+            void PrintInfo();
+        }
+
         static void Main(string[] args)
         {
             //1
@@ -36,15 +41,25 @@
             //    Console.WriteLine(new string('-', 45));
 
             //2
-            List<int> numbers = Enumerable.Range(1, 20).ToList();
-            Console.WriteLine("Исходный список чисел:");
-            Console.WriteLine(string.Join(", ", numbers));
-            List<int> evenNumbers = numbers.FindAll(n => n % 2 == 0);
-            Console.WriteLine("Чётные числа:");
-            Console.WriteLine(string.Join(", ", evenNumbers));
-            List<int> multiplesOfThree = numbers.FindAll(n => n % 3 == 0);
-            Console.WriteLine("Числа, кратные 3:");
-            Console.WriteLine(string.Join(", ", multiplesOfThree));
+            //List<int> numbers = Enumerable.Range(1, 20).ToList();
+            //Console.WriteLine("Исходный список чисел:");
+            //Console.WriteLine(string.Join(", ", numbers));
+            //List<int> evenNumbers = numbers.FindAll(n => n % 2 == 0);
+            //Console.WriteLine("Чётные числа:");
+            //Console.WriteLine(string.Join(", ", evenNumbers));
+            //List<int> multiplesOfThree = numbers.FindAll(n => n % 3 == 0);
+            //Console.WriteLine("Числа, кратные 3:");
+            //Console.WriteLine(string.Join(", ", multiplesOfThree));
+            //3
+            List<IPrintable> printableItems = new List<IPrintable>
+            {
+            new Book("Преступление и наказание", "Фёдор Достоевский", 1866, 672),
+            new Magazine("Forbes", "Forbes Media", 124, new DateTime(2024, 3, 1)),
+            };
+            foreach (IPrintable item in printableItems)
+            {
+                item.PrintInfo();
+            }
         }
     }
 }
