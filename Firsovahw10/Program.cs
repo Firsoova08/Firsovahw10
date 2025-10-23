@@ -1,4 +1,8 @@
-﻿namespace Firsovahw10
+﻿using System.Collections.Generic;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+namespace Firsovahw10
 {
     internal class Program
     {
@@ -7,21 +11,87 @@
             void PrintInfo();
         }
         //5
-        static async Task<int> GetDataAsync()
+        //static async Task<int> GetDataAsync()
+        //{
+        //    await Task.Delay(2000);
+        //    return 42;
+        //}
+        //static async Task Main()
+        //{
+        //    Console.WriteLine("Ждём данные...");
+        //    int result = await GetDataAsync();
+        //    Console.WriteLine("Данные получены!");
+        //    Console.WriteLine($"Результат: {result}");
+        //}
+        //6
+        static async Task<List<Student>> LoadStudentsAsync()
         {
-            await Task.Delay(2000);
-            return 42;
-        }
-        static async Task Main()
-        {
-            Console.WriteLine("Ждём данные...");
-            int result = await GetDataAsync();
-            Console.WriteLine("Данные получены!");
-            Console.WriteLine($"Результат: {result}");
+            return new List<Student>
+            {
+                new Student("Денис", 21, "ЮСП-234"),
+                new Student("Дмитрий", 19, "ИСП-233"),
+                new Student("Валерия", 18, "ИСП-232"),
+                new Student("Алиса", 18, "ИСТ-19")
+            };
         }
 
-        static void Main(string[] args)
+        static async Task Main()
         {
+            var students = await LoadStudentsAsync();
+            Console.WriteLine("Готово!\n");
+
+            var teachers = new List<Teacher>
+            {
+                new Teacher { Name = "Иван", Department = "Информатика" },
+                new Teacher { Name = "Ольга", Department = "Математика" },
+                new Teacher { Name = "Сергей", Department = "Информатика" }
+            };
+
+            List<IPerson> all = new List<IPerson>();
+            all.AddRange(students);
+            all.AddRange(teachers);
+
+            Console.WriteLine("Все люди:");
+            foreach (var person in all)
+            {
+                Console.WriteLine(person.GetInfo());
+            }
+            Console.WriteLine();
+            Console.WriteLine("Студенты старше 20:");
+            var oldStudents = all.OfType<Student>().Where(s => s.Age > 20);
+            foreach (var s in oldStudents)
+            {
+                Console.WriteLine(s.GetInfo());
+            }
+            Console.WriteLine();
+            Console.WriteLine("Учителя информатики:");
+            var itTeachers = all.OfType<Teacher>().Where(t => t.Department == "Информатика");
+            foreach (var t in itTeachers)
+            {
+                Console.WriteLine(t.GetInfo());
+            }
+            Console.WriteLine();
+
+            Console.WriteLine("По алфавиту:");
+            var sorted = all.OrderBy(p =>
+            {
+                if (p is Student s) return s.Name;
+                return ((Teacher)p).Name;
+            });
+
+            foreach (var p in sorted)
+            {
+                Console.WriteLine(p.GetInfo());
+            }
+        }
+    
+       
+
+
+
+            static void Main(string[] args)
+            {
+
             //1
             //    var student = new
             //    {
@@ -110,6 +180,7 @@
             //{
             //    Console.WriteLine($"{city} ({city.Length} букв)");
             //}
+
         }
     }
 }
