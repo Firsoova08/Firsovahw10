@@ -6,6 +6,19 @@
         {
             void PrintInfo();
         }
+        //5
+        static async Task<int> GetDataAsync()
+        {
+            await Task.Delay(2000);
+            return 42;
+        }
+        static async Task Main()
+        {
+            Console.WriteLine("Ждём данные...");
+            int result = await GetDataAsync();
+            Console.WriteLine("Данные получены!");
+            Console.WriteLine($"Результат: {result}");
+        }
 
         static void Main(string[] args)
         {
@@ -61,42 +74,42 @@
             //    item.PrintInfo();
             //}
             //4
-            string[] cities = {
-            "Москва", "Санкт-Петербург", "Новосибирск",
-            "Екатеринбург", "Казань", "Краснодар", "Курск"
-            };
-            foreach (string city in cities)
-            {
-                Console.WriteLine(city);
-            }
-            var citiesWithK = from city in cities
-                              where city.StartsWith("К")
-                              select city;
+            //string[] cities = {
+            //"Москва", "Санкт-Петербург", "Новосибирск",
+            //"Екатеринбург", "Казань", "Краснодар", "Курск"
+            //};
+            //foreach (string city in cities)
+            //{
+            //    Console.WriteLine(city);
+            //}
+            //var citiesWithK = from city in cities
+            //                  where city.StartsWith("К")
+            //                  select city;
 
-            Console.WriteLine("Города на букву 'К':");
-            foreach (string city in citiesWithK)
-            {
-                Console.WriteLine(city);
-            }
-            var sortedByLength = from city in cities
-                                where city.StartsWith("К")
-                                orderby city.Length
-                                select city;
+            //Console.WriteLine("Города на букву 'К':");
+            //foreach (string city in citiesWithK)
+            //{
+            //    Console.WriteLine(city);
+            //}
+            //var sortedByLength = from city in cities
+            //                    where city.StartsWith("К")
+            //                    orderby city.Length
+            //                    select city;
 
-            Console.WriteLine("Города на 'К' по длине:");
-            foreach (string city in sortedByLength)
-            {
-                Console.WriteLine($"{city} ({city.Length} букв)");
-            }
-            var longCities = from city in cities
-                             where city.Length > 6
-                             select city;
+            //Console.WriteLine("Города на 'К' по длине:");
+            //foreach (string city in sortedByLength)
+            //{
+            //    Console.WriteLine($"{city} ({city.Length} букв)");
+            //}
+            //var longCities = from city in cities
+            //                 where city.Length > 6
+            //                 select city;
 
-            Console.WriteLine("Города длиннее 6 символов:");
-            foreach (string city in longCities)
-            {
-                Console.WriteLine($"{city} ({city.Length} букв)");
-            }
+            //Console.WriteLine("Города длиннее 6 символов:");
+            //foreach (string city in longCities)
+            //{
+            //    Console.WriteLine($"{city} ({city.Length} букв)");
+            //}
         }
     }
 }
