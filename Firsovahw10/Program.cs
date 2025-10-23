@@ -51,14 +51,51 @@
             //Console.WriteLine("Числа, кратные 3:");
             //Console.WriteLine(string.Join(", ", multiplesOfThree));
             //3
-            List<IPrintable> printableItems = new List<IPrintable>
-            {
-            new Book("Преступление и наказание", "Фёдор Достоевский", 1866, 672),
-            new Magazine("Forbes", "Forbes Media", 124, new DateTime(2024, 3, 1)),
+            //List<IPrintable> printableItems = new List<IPrintable>
+            //{
+            //new Book("Преступление и наказание", "Фёдор Достоевский", 1866, 672),
+            //new Magazine("Forbes", "Forbes Media", 124, new DateTime(2024, 3, 1)),
+            //};
+            //foreach (IPrintable item in printableItems)
+            //{
+            //    item.PrintInfo();
+            //}
+            //4
+            string[] cities = {
+            "Москва", "Санкт-Петербург", "Новосибирск",
+            "Екатеринбург", "Казань", "Краснодар", "Курск"
             };
-            foreach (IPrintable item in printableItems)
+            foreach (string city in cities)
             {
-                item.PrintInfo();
+                Console.WriteLine(city);
+            }
+            var citiesWithK = from city in cities
+                              where city.StartsWith("К")
+                              select city;
+
+            Console.WriteLine("Города на букву 'К':");
+            foreach (string city in citiesWithK)
+            {
+                Console.WriteLine(city);
+            }
+            var sortedByLength = from city in cities
+                                where city.StartsWith("К")
+                                orderby city.Length
+                                select city;
+
+            Console.WriteLine("Города на 'К' по длине:");
+            foreach (string city in sortedByLength)
+            {
+                Console.WriteLine($"{city} ({city.Length} букв)");
+            }
+            var longCities = from city in cities
+                             where city.Length > 6
+                             select city;
+
+            Console.WriteLine("Города длиннее 6 символов:");
+            foreach (string city in longCities)
+            {
+                Console.WriteLine($"{city} ({city.Length} букв)");
             }
         }
     }
